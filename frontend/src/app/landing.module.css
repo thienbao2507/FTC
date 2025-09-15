@@ -1,0 +1,185 @@
+/* khung tổng */
+.wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  /* minmax(0,1fr) giúp section hero “nở” đúng hết chiều cao còn lại */
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: clamp(12px, 2.2vw, 24px);
+}
+
+
+/* container co giãn */
+.container {
+  width: min(1120px, 92vw);
+  margin-inline: auto;
+}
+
+/* ============ NAV ============ */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  border-radius: 9999px;
+  padding: 8px 12px;
+  background: rgba(14, 16, 19, 0.35);
+  border: 1px solid rgba(255, 255, 255, .12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+.navLinks {
+  display: none;
+  gap: 16px;
+  margin-left: 6px;
+}
+
+.navLinks a {
+  color: rgba(255, 255, 255, .84);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.navSpacer {
+  flex: 1;
+}
+
+.btn {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 0 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+
+.btnGhost {
+  color: #d9e4ff;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .06);
+}
+
+.btnGhost:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+.btnOrange {
+  color: #3a1800;
+  /* cam nhạt -> cam đậm */
+  background: linear-gradient(180deg, #ffb64d, #ff7a1a);
+  box-shadow: 0 10px 30px rgba(255, 122, 26, .35), inset 0 1px 0 rgba(255, 255, 255, .45);
+  border: 1px solid rgba(255, 122, 26, .55);
+}
+
+.btnSoft {
+  color: #e8f7ff;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .18);
+}
+
+@media (min-width: 860px) {
+  .navLinks {
+    display: flex;
+  }
+}
+
+/* ============ HERO ============ */
+.hero {
+  display: grid;
+  place-items: center;
+  /* căn giữa cả ngang + dọc */
+  min-height: 100%;
+  /* chiếm trọn hàng hero */
+  padding: 0;
+  /* bỏ đệm đẩy hero xuống */
+}
+
+.kicker {
+  margin: 32px 0 14px;
+  color: rgba(255, 255, 255, .85);
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.title {
+  text-align: center;
+  margin: 0 auto;
+  font-size: clamp(28px, 6.8vw, 72px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #FFE6C4;
+  /* cam sáng */
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.218),
+    /* cam nhạt phát sáng */
+    0 0 48px rgba(255, 255, 255, 0.468);
+  /* cam đậm phát sáng */
+}
+
+.title .accent {
+  color: #b8ffd4;
+  text-shadow:
+    0 0 24px rgba(120, 255, 190, .45),
+    0 0 64px rgba(78, 255, 160, .35);
+}
+
+.chips {
+  margin: 18px auto 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.chip {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 0 12px;
+  color: #d6f5e5;
+  background: rgba(14, 16, 19, .35);
+  border: 1px solid rgba(255, 255, 255, .14);
+  backdrop-filter: blur(6px);
+}
+
+.ctaRow {
+  margin-top: 4px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btnLg {
+  height: 48px;
+  padding: 0 18px;
+  font-size: 16px;
+}
+
+.iconCircle {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(0, 0, 0, .2);
+  color: #fff;
+}
+
+.logoImg {
+  height: clamp(22px, 2.6vw, 32px);
+  width: auto;
+  display: block;
+}

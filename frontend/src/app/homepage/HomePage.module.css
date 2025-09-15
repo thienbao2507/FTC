@@ -1,0 +1,478 @@
+/* HomePage.module.css */
+.app {
+    /* Tokens scoped cho toàn bộ trang qua wrapper .app */
+    --bg: #F5F6F8;
+    --card: #FFFFFF;
+    --ink: #0F0F10;
+    --muted: #7A7D85;
+    --line: #ECEDEF;
+    --pill: #0E0E10;
+    --btn: #111111;
+
+    --shadow: 0 12px 28px rgba(0, 0, 0, .08);
+    --r-lg: 24px;
+    --r-md: 16px;
+    --r-sm: 10px;
+
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, Segoe UI, Roboto, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 24px;
+    bottom: 24px;
+    left: 24px;
+    width: 55px;
+    background: linear-gradient(to bottom, #ED765E, #FDA858);
+    border-radius: 20px;
+      box-shadow: 0 20px 48px rgba(0,0,0,.22), 0 6px 16px rgba(0,0,0,.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 12px;
+}
+.navBtnActive{
+  border:2px solid #F2F0EF !important;   /* màu viền theo yêu cầu */
+  background: transparent;                /* để viền nổi rõ */
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: #ffe6d0;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 22px;
+    margin: 4px 0 12px;
+}
+.logo img{
+  width:50px; height:auto; display:block;
+}
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.navBtn {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    border: none;
+    background: rgba(255, 255, 255, .06);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.navBtn:hover {
+    background: rgba(255, 255, 255, .12)
+}
+
+.bottomIcon{
+  margin-top:auto;
+  width:56px;height:56px;border-radius:18px;
+  display:grid;place-items:center;
+  /* khung viền trắng, không nền */
+  background: transparent;
+}
+.bottomIcon img{
+  width:50px; height:50px; display:block;
+}
+
+
+/* Main */
+.main {
+    margin-left: 96px;
+    padding: 32px;
+}
+
+.topRow {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+}
+
+.welcome {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px;
+    gap: 16px;
+}
+
+.welcomeLeft h2 {
+    margin: 0 0 6px;
+    font-size: 28px
+}
+
+.welcomeLeft p {
+    margin: 0;
+    color: var(--muted)
+}
+
+.welcomeActions {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.primaryBtn {
+    background: var(--btn);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: var(--r-sm);
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primaryBtn:hover {
+    opacity: .9
+}
+
+.circleBtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+}
+
+.welcomeAvatar {
+    display: grid;
+    place-items: center
+}
+
+.rightTop {
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}
+
+.search {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    box-shadow: var(--shadow);
+}
+
+.search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    height: 100%;
+    font-size: 14px;
+    background: transparent;
+    padding-left: 26px;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9AA0A6
+}
+
+.statsRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px
+}
+
+.statCard {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow);
+    padding: 20px 22px;
+}
+
+.statValue {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1
+}
+
+.statLabel {
+    margin-top: 6px;
+    color: var(--muted);
+    font-weight: 600
+}
+
+/* Bottom layout */
+.bottomRow {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+}
+
+/* Courses */
+.courses {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: 12px
+}
+
+.cardTitle {
+    font-size: 20px;
+    font-weight: 800
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.tab {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #333;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab:hover {
+    background: #f7f7f7
+}
+
+.tabActive {
+    background: #111;
+    color: #fff;
+    border-color: #111
+}
+
+.courseList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px
+}
+
+.courseItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+.courseLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.courseDot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .12)
+}
+
+.courseMeta {
+    display: flex;
+    flex-direction: column
+}
+
+.courseTitle {
+    font-weight: 700
+}
+
+.courseBy {
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.courseInfo {
+    display: flex;
+    align-items: center;
+    gap: 16px
+}
+
+.viewBtn {
+    background: #111;
+    color: #fff;
+    border: none;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.viewBtn:hover {
+    opacity: .9
+}
+
+/* Right column */
+.rightCol {
+    display: flex;
+    flex-direction: column;
+    gap: 24px
+}
+
+.chartCard {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: 18px 18px 8px;
+}
+
+.chartHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px
+}
+
+.dropdown {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 6px 10px;
+    background: #fff;
+    font-weight: 600;
+    color: #333;
+}
+
+.chart {
+    width: 100%;
+    height: auto
+}
+
+.grid {
+    stroke: #EEE;
+    stroke-width: 1
+}
+
+.axis {
+    stroke: #D9DADC;
+    stroke-width: 1.2
+}
+
+.line {
+    fill: none;
+    stroke: #0F0F10;
+    stroke-width: 2.6
+}
+
+.point {
+    fill: #111
+}
+
+.pointLabel {
+    font-size: 12px;
+    fill: #111;
+    text-anchor: middle
+}
+
+.xLabel {
+    font-size: 12px;
+    fill: #7A7D85;
+    text-anchor: middle
+}
+
+.yLabel {
+    font-size: 12px;
+    fill: #7A7D85
+}
+
+/* Premium */
+.premium {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.premiumTitle {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 6px
+}
+
+.premiumText {
+    color: var(--muted);
+    margin-bottom: 12px
+}
+
+.premiumIcon {
+    color: #111;
+    opacity: .95
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+
+    .topRow,
+    .bottomRow {
+        grid-template-columns: 1fr
+    }
+
+    .rightTop {
+        order: -1
+    }
+
+    .main {
+        padding: 24px
+    }
+}
+
+.logoutIcon{
+  width:24px;
+  height:24px;
+  display:block;
+  background:hsl(9, 100%, 96%); /* màu cam cho riêng icon logout */
+  -webkit-mask: url('/icons/logout_icons.png') no-repeat center / contain;
+          mask: url('/icons/logout_icons.png') no-repeat center / contain;
+}

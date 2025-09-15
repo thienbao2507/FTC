@@ -1,0 +1,5 @@
+html, body {
+  height: 100%;
+  overflow: hidden;            /* không scroll */
+  overscroll-behavior: none;   /* chặn rubber-band */
+}
