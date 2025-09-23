@@ -1,478 +1,245 @@
 /* HomePage.module.css */
 .app {
-    /* Tokens scoped cho toàn bộ trang qua wrapper .app */
-    --bg: #F5F6F8;
-    --card: #FFFFFF;
-    --ink: #0F0F10;
-    --muted: #7A7D85;
-    --line: #ECEDEF;
-    --pill: #0E0E10;
-    --btn: #111111;
-
-    --shadow: 0 12px 28px rgba(0, 0, 0, .08);
-    --r-lg: 24px;
-    --r-md: 16px;
-    --r-sm: 10px;
-
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: Inter, Segoe UI, Roboto, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --bg:#F5F6F8; --card:#FFFFFF; --ink:#0F0F10; --muted:#7A7D85; --line:#ECEDEF; --btn:#111111;
+  --shadow:0 12px 28px rgba(0,0,0,.08);
+  --r-lg:24px; --r-md:16px; --r-sm:10px;
+  min-height:100vh; background:var(--bg); color:var(--ink);
+    --top-chart-h: 180px;   /* CHART trên: thấp hơn */
+  --hello-h: 88px;        /* Hello Josh mini: thấp hơn */
+  --bottom-card-min: 560px;/* 2 khung dưới: cao hơn */
+  font-family: Inter, Segoe UI, Roboto, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --brand-orange: #f97316; /* cam */
 }
+/* Tiêu đề card (Your statistics, Bảng KPIs, Donut...) */
+.cardTitle{ color: var(--brand-orange) !important; }
+
+/* Tiêu đề nhỏ trong Hello Josh */
+.helloMini h3{ color: var(--brand-orange); }
+
+
+/* Nhãn dropdown/section header nếu muốn */
+.chartHeader .dropdown{ color: var(--brand-orange); border-color:#ffd2b3; }
 
 /* Sidebar */
-.sidebar {
-    position: fixed;
-    top: 24px;
-    bottom: 24px;
-    left: 24px;
-    width: 55px;
-    background: linear-gradient(to bottom, #ED765E, #FDA858);
-    border-radius: 20px;
-      box-shadow: 0 20px 48px rgba(0,0,0,.22), 0 6px 16px rgba(0,0,0,.12);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 16px 12px;
+.sidebar{ position:fixed; top:24px; bottom:24px; left:24px; width:55px;
+  background:linear-gradient(to bottom,#FDA858,#ED765E); border-radius:20px;
+  box-shadow:0 20px 48px rgba(0,0,0,.22),0 6px 16px rgba(0,0,0,.12);
+  display:flex; flex-direction:column; align-items:center; padding:16px 12px;
 }
-.navBtnActive{
-  border:2px solid #F2F0EF !important;   /* màu viền theo yêu cầu */
-  background: transparent;                /* để viền nổi rõ */
-}
-
-.logo {
-    width: 55px;
-    height: 55px;
-    border-radius: 16px;
-    background: #ffe6d0;
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 22px;
-    margin: 4px 0 12px;
-}
-.logo img{
-  width:50px; height:auto; display:block;
-}
-.nav {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 8px;
-}
-
-.navBtn {
-    width: 56px;
-    height: 56px;
-    border-radius: 18px;
-    border: none;
-    background: rgba(255, 255, 255, .06);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.navBtn:hover {
-    background: rgba(255, 255, 255, .12)
-}
-
-.bottomIcon{
-  margin-top:auto;
-  width:56px;height:56px;border-radius:18px;
-  display:grid;place-items:center;
-  /* khung viền trắng, không nền */
-  background: transparent;
-}
-.bottomIcon img{
-  width:50px; height:50px; display:block;
-}
-
+.navBtnActive{ border:2px solid #F2F0EF !important; background:transparent; }
+.logo{ width:55px;height:55px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:22px;margin:4px 0 12px;}
+.logo img{ width:50px;height:auto;display:block; }
+.nav{ display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+.navBtn{ width:56px;height:56px;border-radius:18px;border:none;background:rgba(255,255,255,.06);
+  display:grid;place-items:center;cursor:pointer;transition:.2s;}
+.navBtn:hover{ background:rgba(255,255,255,.12) }
+.bottomIcon{ margin-top:auto;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:transparent;}
+.bottomIcon img{ width:24px;height:24px;display:block; filter: brightness(0) invert(1); }
 
 /* Main */
-.main {
-    margin-left: 96px;
-    padding: 32px;
+.main{ margin-left:96px; padding:32px; }
+
+/* TOP ROW layout: 1.6fr (chart lớn) | 1fr (hello mini) */
+.topRow{ display:grid; grid-template-columns:2fr 1fr; gap:24px; }
+
+/* Chart hero (dời từ dưới lên trái) */
+.chartCard{
+  background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--shadow); padding:18px 18px 8px;
+}
+.chartHero{ 
+  /* min-height:260px; */ 
+  min-height: 0;          /* hoặc bỏ hẳn dòng min-height cũ */
+  padding: 14px 18px 8px;
+}
+.chartHero .chart{
+  width: 100%;
+  height: var(--top-chart-h);
+}
+.chartHeader{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.dropdown{ border:1px solid var(--line); border-radius:10px; padding:6px 10px; background:#fff; font-weight:600; color:#333; }
+.cardTitle{ font-size:20px; font-weight:800; }
+
+/* Hello mini (chuyển sang cột phải, thu gọn chiều cao) */
+.helloMini{
+  background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--shadow); padding:16px 20px; min-height:84px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;   min-height: var(--hello-h);
+  padding: 14px 16px;
+  margin-top: auto; 
+  align-self: flex-end;      /* card không chiếm hết bề ngang cột phải */
+width: 100%;                /* ⬅️ thu nhỏ card (chỉnh 70–85% tùy mắt) */
+max-width: 420px;          /* giới hạn tối đa (tuỳ ý) */
+position: relative;
+overflow: visible;         /* CHO PHÉP chòi ra ngoài */
 }
 
-.topRow {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 24px;
-}
+.helloMini h3{ margin:0 0 4px; font-size:20px; }
+.helloMini p{ margin:0; color:var(--muted); }
+.helloIcon{ opacity:.9; }
 
-.welcome {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow);
-    min-height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 24px 28px;
-    gap: 16px;
-}
+/* BOTTOM ROW layout */
+.bottomRow{ margin-top:24px; display:grid; grid-template-columns:1.6fr 1fr; gap:24px; }
 
-.welcomeLeft h2 {
-    margin: 0 0 6px;
-    font-size: 28px
+/* Bảng KPI (thay Courses) */
+.metrics{
+  background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--shadow); padding:20px;   min-height: var(--bottom-card-min);
+  display: flex;              /* để con chiếm cao */
+  flex-direction: column;
 }
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+.tab{ height:34px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:#fff; color:#333; font-weight:600; cursor:pointer;}
+.tab:hover{ background:#f7f7f7 }
+.tabActive{ background:#FDA858; color:#fff;}
 
-.welcomeLeft p {
-    margin: 0;
-    color: var(--muted)
+/* Table */
+.tableWrap{
+  flex: 1;                    /* bảng giãn đầy */
+  min-height: 0;              /* tránh overflow ẩn */
+  overflow: auto;             /* cuộn nếu dài */
 }
+.table{
+  width:100%; border-collapse:separate; border-spacing:0; font-size:14px;
+}
+.table thead th{
+  position:sticky; top:0; background:#fafafa; z-index:1;
+  text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); font-weight:800;
+  color: #f97316;
+}
+.table tbody td{
+  padding:10px 12px; border-bottom:1px solid #f0f1f3; white-space:nowrap;
+}
+.stickyCol{ position:sticky; left:0; background:#fff; }
+.pill{
+  display:inline-block; padding:4px 10px; border-radius:999px; background:#FDA858; color:#fff; font-weight:700; font-size:12px;
+}
+.good{ background:#ecfdf5; color:#047857; font-weight:700; }
+.warn{ background:#fffbeb; color:#92400e; font-weight:700; }
+.bad{  background:#fef2f2; color:#b91c1c; font-weight:700; }
+.neutral{ background:#f3f4f6; color:#111; }
 
-.welcomeActions {
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px
+/* Donut card (thay chart+learn-more cũ) */
+.donutCard{
+  background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+  box-shadow:var(--shadow); padding:20px;  min-height: var(--bottom-card-min);
+  display: flex;
+  flex-direction: column;
 }
+.donutWrap{
+  flex: 1;                    /* chiếm hết chiều cao thẻ */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.donut{ width:56%; height:auto; }
+.legend{ list-style:none; margin:0; padding:0; display:grid; gap:8px; font-size: 12px; }
+.legend li{ display:flex; align-items:center; gap:6px; font-weight:400; }
+.legend li i{ width:10px; height:12px; border-radius:3px; display:inline-block; }
 
-.primaryBtn {
-    background: var(--btn);
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    height: 40px;
-    padding: 0 18px;
-    border-radius: var(--r-sm);
-    font-weight: 700;
-    transition: .2s;
-}
+/* Chart theme (giữ từ bản cũ) */
+.chart{ width:100%; height:auto; }
+.grid{ stroke:#EEE; stroke-width:1; }
+.axis{ stroke:#D9DADC; stroke-width:1.2; }
+.line{ fill:none; stroke:#ED765E; stroke-width:2.6; }
+.point{ fill:#ED765E; }
+.pointLabel{ font-size:12px; fill:#111; text-anchor:middle; }
+.xLabel{ font-size:12px; fill:#7A7D85; text-anchor:middle; }
+.yLabel{ font-size:12px; fill:#7A7D85; }
 
-.primaryBtn:hover {
-    opacity: .9
-}
+/* Utils */
+.icon{ width:24px; height:24px; display:block; }
+.iconSm{ width:18px; height:18px; display:block; }
+.iconLg{ width:28px; height:28px; display:block; }
+.navBtn img{ width:24px; height:24px; display:block; filter: brightness(0) invert(1); }
 
-.circleBtn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    background: #fff;
-    color: #222;
-    cursor: pointer;
-}
-
-.welcomeAvatar {
-    display: grid;
-    place-items: center
-}
-
-.rightTop {
-    display: flex;
-    flex-direction: column;
-    gap: 16px
-}
-
-.search {
-    position: relative;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--r-sm);
-    height: 42px;
-    display: flex;
-    align-items: center;
-    padding: 0 12px;
-    box-shadow: var(--shadow);
-}
-
-.search input {
-    border: none;
-    outline: none;
-    width: 100%;
-    height: 100%;
-    font-size: 14px;
-    background: transparent;
-    padding-left: 26px;
-}
-
-.searchIcon {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #9AA0A6
-}
-
-.statsRow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px
-}
-
-.statCard {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    box-shadow: var(--shadow);
-    padding: 20px 22px;
-}
-
-.statValue {
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 1
-}
-
-.statLabel {
-    margin-top: 6px;
-    color: var(--muted);
-    font-weight: 600
-}
-
-/* Bottom layout */
-.bottomRow {
-    margin-top: 24px;
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 24px;
-}
-
-/* Courses */
-.courses {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow);
-    padding: 20px;
-}
-
-.cardHeader {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    margin-bottom: 12px
-}
-
-.cardTitle {
-    font-size: 20px;
-    font-weight: 800
-}
-
-.tabs {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap
-}
-
-.tab {
-    height: 34px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: #fff;
-    color: #333;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.tab:hover {
-    background: #f7f7f7
-}
-
-.tabActive {
-    background: #111;
-    color: #fff;
-    border-color: #111
-}
-
-.courseList {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 8px
-}
-
-.courseItem {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 14px;
-}
-
-.courseLeft {
-    display: flex;
-    align-items: center;
-    gap: 12px
-}
-
-.courseDot {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: inline-block;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .12)
-}
-
-.courseMeta {
-    display: flex;
-    flex-direction: column
-}
-
-.courseTitle {
-    font-weight: 700
-}
-
-.courseBy {
-    font-size: 13px;
-    color: var(--muted)
-}
-
-.courseInfo {
-    display: flex;
-    align-items: center;
-    gap: 16px
-}
-
-.viewBtn {
-    background: #111;
-    color: #fff;
-    border: none;
-    height: 34px;
-    padding: 0 12px;
-    border-radius: 10px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.viewBtn:hover {
-    opacity: .9
-}
-
-/* Right column */
-.rightCol {
-    display: flex;
-    flex-direction: column;
-    gap: 24px
-}
-
-.chartCard {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow);
-    padding: 18px 18px 8px;
-}
-
-.chartHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px
-}
-
-.dropdown {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 6px 10px;
-    background: #fff;
-    font-weight: 600;
-    color: #333;
-}
-
-.chart {
-    width: 100%;
-    height: auto
-}
-
-.grid {
-    stroke: #EEE;
-    stroke-width: 1
-}
-
-.axis {
-    stroke: #D9DADC;
-    stroke-width: 1.2
-}
-
-.line {
-    fill: none;
-    stroke: #0F0F10;
-    stroke-width: 2.6
-}
-
-.point {
-    fill: #111
-}
-
-.pointLabel {
-    font-size: 12px;
-    fill: #111;
-    text-anchor: middle
-}
-
-.xLabel {
-    font-size: 12px;
-    fill: #7A7D85;
-    text-anchor: middle
-}
-
-.yLabel {
-    font-size: 12px;
-    fill: #7A7D85
-}
-
-/* Premium */
-.premium {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow);
-    padding: 20px;
-}
-
-.premiumTitle {
-    font-size: 18px;
-    font-weight: 800;
-    margin-bottom: 6px
-}
-
-.premiumText {
-    color: var(--muted);
-    margin-bottom: 12px
-}
-
-.premiumIcon {
-    color: #111;
-    opacity: .95
-}
 
 /* Responsive */
-@media (max-width: 1200px) {
-
-    .topRow,
-    .bottomRow {
-        grid-template-columns: 1fr
-    }
-
-    .rightTop {
-        order: -1
-    }
-
-    .main {
-        padding: 24px
-    }
+@media (max-width:1200px){
+  .topRow, .bottomRow{ grid-template-columns:1fr; }
+  .donutWrap{ flex-direction:column; }
+}
+/* Riêng card Metrics: cách xa bảng hơn */
+.metrics .cardHeader{ margin-bottom: 14px; }   /* tăng/giảm tùy ý */
+.metrics .tabs{ margin-top: 10px; }             /* đẩy tabs xuống 1 chút */
+.metrics .tableWrap{ margin-top: 4px; }        /* đẩy bảng cách tabs thêm 8px */
+.helloIcon { display:flex; align-items:center; justify-content:center; position: absolute;right: 30px;top: -26px;                /* ⬆️ chòi đầu khỏi mép trên */
+display:flex; align-items:center; justify-content:center;}
+.helloImg  { width:140px; height:140px; object-fit:cover;}
+/* Cột phải của hàng trên: chứa date + hello */
+.rightTopCol{
+  display: flex;
+  flex-direction: column;
+  /* đẩy Hello xuống bằng khoảng cách giữa 2 block */
+  gap: 10px; /* tăng/giảm tùy ý */
+  display:flex; flex-direction:column; gap:12px;
+height:100%;            /* cho cột phải cao bằng cột trái */
 }
 
-.logoutIcon{
-  width:24px;
-  height:24px;
-  display:block;
-  background:hsl(9, 100%, 96%); /* màu cam cho riêng icon logout */
-  -webkit-mask: url('/icons/logout_icons.png') no-repeat center / contain;
-          mask: url('/icons/logout_icons.png') no-repeat center / contain;
+
+/* Thanh ngày ở trên */
+.dateHeader{
+  height: 28px;                /* tạo không gian riêng cho date */
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: #111;                 /* hoặc var(--brand-orange) nếu muốn màu cam */
+  padding: 0 2px;
+display:flex; align-items:center; justify-content:center;
+font-weight:800; color:#ED765E;
+font-size:28px;         /* to hơn một chút */
+line-height:1.2;
+padding:40px 6px;
+text-align:center;      /* nằm giữa theo chiều ngang */
+}
+/* ==== PIE (pizza) ==== */
+/* Card bên phải KHÔNG cho tràn ra ngoài */
+.donutCard{ overflow: hidden; }
+
+/* SVG vẫn cần overflow visible để transform slice không bị cắt trong chính nó */
+.pie{ width:60%; height:auto; overflow:visible; padding-left: 65px; }
+
+.slice{
+  transition: transform .18s ease, filter .18s ease;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  cursor: pointer;
+  outline: none;
+  will-change: transform;
+}
+
+/* Stage 1: lát nổi (immediate) */
+.slice:hover{
+  transform: translate(var(--tx,0px), var(--ty,0px)) scale(1.06);
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,.18));
+}
+
+/* Stage 2: leader line vẽ dần (delay một chút) */
+.leader{
+  opacity: 0;
+  stroke:#111; stroke-width:2; fill:none;
+  stroke-dasharray:100;            /* cùng với pathLength=100 ở TSX */
+  stroke-dashoffset:100;
+}
+.slice:hover .leader{
+  opacity: 1;
+  animation: leaderDraw .28s ease forwards .08s;  /* vẽ sau khi lát đã nổi 80ms */
+}
+@keyframes leaderDraw{
+  to{ stroke-dashoffset:0; }
+}
+
+/* Stage 3: chữ fade-in sau cùng */
+.leaderText{
+  opacity: 0;
+  font-weight:800; font-size:12px; fill:#111;
+  
+  transform: translateY(2px);
+}
+.slice:hover .leaderText{
+  animation: labelIn .18s ease forwards .30s;     /* xuất hiện sau khi line vẽ xong */
+}
+@keyframes labelIn{
+  to{ opacity:1; transform: translateY(0); }
 }
